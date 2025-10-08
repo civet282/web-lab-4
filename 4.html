@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+    <link rel="stylesheet" href="style.css"
+</head>
+<body>
+    <div class="game-container">
+        <h1>Number Guessing Game</h1>
+        <p class="subtitle">Guess a number between 1 and 100, you have 10 chances!</p>
+        
+        <div class="game-info">
+            <p><strong>Attempts Left:</strong> <span id="attemptsLeft">10</span></p>
+        </div>
+        
+        <div class="input-group">
+            <input type="number" id="guessInput" min="1" max="100" placeholder="Enter your guess (1-100)">
+            <button id="submitBtn">Submit</button>
+        </div>
+        
+        <div id="feedback"></div>
+        
+        <div class="guesses">
+            <h3>Guessed Numbers:</h3>
+            <div id="guessList" class="guess-list"></div>
+        </div>
+        
+        <div id="gameOver" class="game-over" style="display: none;">
+            <h2 id="gameResult"></h2>
+            <p>The correct answer is: <span id="correctAnswer"></span></p>
+            <button id="restartBtn">Play Again</button>
+        </div>
+    </div>
+
+    <script src="randominteger.js"></script>
+    
+    <script>
+        // Game variables
+        let targetNumber;
+        let attemptsLeft;
+        let guessedNumbers;
+        
+        // Initialize game
+        function initGame() {
+            targetNumber = randomInt();
+            attemptsLeft = 10;
+            guessedNumbers = [];
+            
+            // Update UI
+            document.getElementById('attemptsLeft').textContent = attemptsLeft;
+            document.getElementById('guessInput').value = '';
+            document.getElementById('feedback').innerHTML = '';
+            document.getElementById('guessList').innerHTML = '';
+            document.getElementById('gameOver').style.display = 'none';
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('guessInput').focus();
+            
+            console.log('Target number:', targetNumber); // For debugging, should be removed in actual game
+        }
+        
+        // Handle guess
+        function handleGuess() {
+            const guessInput = document.getElementById('guessInput');
+            const guess = parseInt(guessInput.value);
+            
+            // Validate input
+            if (isNaN(guess) || guess < 1 || guess > 100) {
+                showFeedback('Please enter a valid number between 1 and 100!', 'wrong');
+                return;
+            }
+            
+            if (guessedNumbers.includes(guess)) {
+                showFeedback('You have already guessed this number!', 'wrong');
+                return;
+            }
+            
+            // Add to guessed list
+            guessedNumbers.push(guess);
+            updateGuessList();
+            
+            // Check guess
+            attemptsLeft--;
+            document.getElementById('attemptsLeft').textContent = attemptsLeft;
+            
+            if (guess === targetNumber) {
+                // Correct guess
+                endGame(true);
+            } else if (attemptsLeft === 0) {
+                // No more chances
+                endGame(false);
+            } else {
+                // Provide hint
+                const hint = guess < targetNumber ? 'too low' : 'too high';
+                showFeedback(`Incorrect! Your guess is ${hint}. Try again!`, 'hint');
+            }
+            
+            guessInput.value = '';
+            guessInput.focus();
+        }
+        
+        // Show feedback
+        function showFeedback(message, type) {
+            const feedback = document.getElementById('feedback');
+            feedback.innerHTML = message;
+            feedback.className = `feedback ${type}`;
+        }
+        
+        // Update guessed numbers list
+        function updateGuessList() {
+            const guessList = document.getElementById('guessList');
+            guessList.innerHTML = '';
+            
+            guessedNumbers.forEach(guess => {
+                const guessItem = document.createElement('div');
+                guessItem.className = 'guess-item';
+                guessItem.textContent = guess;
+                guessList.appendChild(guessItem);
+            });
+        }
+        
+        // End game
+        function endGame(isWin) {
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('guessInput').disabled = true;
+            
+            const gameOver = document.getElementById('gameOver');
+            const gameResult = document.getElementById('gameResult');
+            const correctAnswer = document.getElementById('correctAnswer');
+            
+            if (isWin) {
+                gameResult.textContent = 'Congratulations!';
+                gameResult.style.color = '#27ae60';
+            } else {
+                gameResult.textContent = 'Game Over!';
+                gameResult.style.color = '#e74c3c';
+            }
+            
+            correctAnswer.textContent = targetNumber;
+            gameOver.style.display = 'block';
+        }
+        
+        // Event listeners
+        document.getElementById('submitBtn').addEventListener('click', handleGuess);
+        
+        document.getElementById('guessInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                handleGuess();
+            }
+        });
+        
+        document.getElementById('restartBtn').addEventListener('click', initGame);
+        
+        // Start game
+        initGame();
+    </script>
+</body>
+</html>

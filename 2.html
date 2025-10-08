@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html >
+<head>
+    <!--
+        name: Jiaming Han
+        id: 24009015
+        date: 2025-9-30
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigator Simple Demo</title>
+</head>
+<body>
+    <h1>Navigator Object Demo</h1>
+    
+    <div>
+    <p><strong>Browser Language:</strong> <span id="language"></span></p>
+    <p><strong>Online Status:</strong> <span id="onlineStatus"></span></p>
+    </div>
+
+    <button onclick="checkOnlineStatus()">Check Network Status</button>
+    <div id="result" style="margin-top: 10px;"></div>
+
+    <script>
+        document.getElementById('language').textContent = navigator.language;
+    document.getElementById('onlineStatus').textContent = navigator.onLine ? 'Online' : 'Offline';
+
+        function checkOnlineStatus() {
+            const result = document.getElementById('result');
+            if (navigator.onLine) {
+                result.innerHTML = 'Your device is currently online and can access network resources.';
+            } else {
+                result.innerHTML = 'Your device is offline. Please check your network connection.';
+            }
+        }
+
+        window.addEventListener('online', function() {
+            document.getElementById('onlineStatus').textContent = 'Online';
+        });
+
+        window.addEventListener('offline', function() {
+            document.getElementById('onlineStatus').textContent = 'Offline';
+        });
+    </script>
+</body>
+</html>

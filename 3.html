@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!--
+        name: Jiaming Han
+        id: 24009015
+        date: 2025-9-30
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Integer Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none ;
+            padding: 15px 32px;
+            text-align: center;
+            font-size: 16px;
+            margin: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+        button:hover {
+            background-color: #d96919;
+        }
+        #result {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Random Integer Generator</h1>
+    <p>Click the button to generate a random integer between 1 and 100</p>
+    
+    <button onclick="generateRandom()">Generate Random Number</button>
+    
+    <div id="result">Click the button to start generating</div>
+
+    <script src="randominteger.js"></script>
+    
+    <script>
+        function generateRandom() {
+            const randomNumber = randomInt();
+            document.getElementById('result').innerHTML = 
+                `Generated random number: <span style="color: #e74c3c;">${randomNumber}</span>`;
+        }
+        
+    </script>
+</body>
+</html>
